@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LunaPhone · AirBuds, accesorios e iPhone reacondicionados</title>
+<meta name="description" content="Tienda LunaPhone: AirBuds, accesorios e iPhone reacondicionados con envíos a todo Chile. También compramos tu iPhone.">
+<meta name="theme-color" content="#0F1630">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="LunaPhone">
+<meta property="og:description" content="AirBuds, accesorios e iPhone reacondicionados. Envíos a todo Chile.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --noche:#0F1630; --cielo:#1B2547; --cielo2:#253158; --borde:#33406B;
+  --luna:#ECE8DE; --luna2:#C9C4B8; --crater:#9C9CAE; --suave:#B9BBD0;
+  --rosa:#F4A9C4; --rosa2:#E98FB0; --verde:#9BE3B9; --rojo:#FF9A9A;
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --sombra:0 18px 40px -18px rgba(3,6,20,.7);
+  --titulos:'Fredoka',system-ui,sans-serif; --texto:'Figtree',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--noche);color:var(--luna);font:400 1rem/1.55 var(--texto);-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titulos);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+.envoltura{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.35rem;border-radius:999px;border:0;cursor:pointer;font-weight:600;text-decoration:none;transition:transform .15s ease,background-color .15s ease;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn-luna{background:var(--luna);color:var(--noche)}
+.btn-rosa{background:var(--rosa);color:#2A1020}
+.btn-linea{background:transparent;color:var(--luna);box-shadow:inset 0 0 0 1.5px var(--borde)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+@media (hover:hover){.btn-luna:hover{background:#fff}.btn-rosa:hover{background:#F8BDD2}.btn-linea:hover{box-shadow:inset 0 0 0 1.5px var(--crater)}}
+
+/* Cabecera */
+.cabecera{position:sticky;top:0;z-index:20;background:rgba(15,22,48,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(51,64,107,.6);padding-top:env(safe-area-inset-top)}
+.cabecera .envoltura{display:flex;align-items:center;gap:1.25rem;min-height:68px}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--titulos);font-weight:600;font-size:1.3rem}
+.marca img{width:40px;height:40px}
+.menu{display:flex;gap:.25rem;margin-left:auto}
+.menu a{text-decoration:none;padding:.5rem .8rem;border-radius:999px;color:var(--suave);font-weight:500}
+@media (hover:hover){.menu a:hover{color:var(--luna);background:var(--cielo)}}
+.btn-carro{position:relative;width:48px;height:48px;border-radius:50%;border:0;background:var(--cielo);cursor:pointer;display:grid;place-items:center}
+.btn-carro svg{width:22px;height:22px}
+.btn-carro .cuenta{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rosa);color:#2A1020;font:700 .75rem/22px var(--texto);text-align:center}
+.btn-carro .cuenta:empty{display:none}
+.btn-carro.salta{animation:salta .4s ease}
+@keyframes salta{40%{transform:scale(1.15)}}
+.menu-movil{display:none}
+@media (max-width:760px){
+  .menu{display:none}
+  .btn-carro{margin-left:auto}
+  .menu-movil{display:flex;gap:.4rem;overflow-x:auto;padding:0 1.25rem .7rem;scrollbar-width:none}
+  .menu-movil::-webkit-scrollbar{display:none}
+  .menu-movil a{flex:none;text-decoration:none;padding:.45rem .9rem;border-radius:999px;background:var(--cielo);color:var(--suave);font-weight:500;font-size:.92rem}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,5rem) 0 0}
+.hero .envoltura{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:2rem}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);max-width:12ch}
+.hero p{color:var(--suave);font-size:1.15rem;max-width:34ch;margin:1.2rem 0 1.8rem}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:.75rem;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.horizonte{position:relative;z-index:2;background:var(--noche);border-top:1px solid var(--borde);box-shadow:0 -30px 60px -20px rgba(15,22,48,.9)}
+.garantias{display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;padding:1.3rem 0;color:var(--suave);font-size:.95rem}
+.hero .garantias{display:flex}
+.garantias>span{display:flex;align-items:center;gap:.5rem}
+.garantias svg{width:18px;height:18px;flex:none}
+.estrellas{position:absolute;inset:0;pointer-events:none}
+.estrellas i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--luna);opacity:.55}
+.escena{position:relative;align-self:end;height:clamp(300px,42vw,470px)}
+.luna-grande{position:absolute;left:50%;bottom:calc(-1 * clamp(180px,24vw,280px));width:clamp(420px,56vw,640px);aspect-ratio:1;translate:-50% 0;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(156,156,174,.55) 0 5%,transparent 5.6%),
+    radial-gradient(circle at 62% 16%,rgba(156,156,174,.45) 0 3%,transparent 3.5%),
+    radial-gradient(circle at 74% 34%,rgba(156,156,174,.4) 0 7%,transparent 7.6%),
+    radial-gradient(circle at 44% 40%,rgba(156,156,174,.35) 0 2.4%,transparent 2.9%),
+    radial-gradient(circle at 18% 44%,rgba(156,156,174,.3) 0 3.4%,transparent 4%),
+    radial-gradient(circle at 40% 20%,#F7F4EC,#DCD7CB 55%,#B8B3A7 100%);
+  box-shadow:0 0 120px 20px rgba(236,232,222,.12),inset -30px -40px 80px rgba(15,22,48,.35)}
+.gato{position:absolute;left:50%;bottom:calc(clamp(420px,56vw,640px) - clamp(180px,24vw,280px) - 12px);width:clamp(150px,19vw,210px);translate:-46% 0}
+.gato .ojo{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .luna-grande{animation:sube 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .gato{animation:aparece .6s .7s cubic-bezier(.2,.8,.2,1) both}
+  .gato .ojo{animation:parpadeo .28s 1.9s ease both}
+}
+@keyframes sube{from{transform:translateY(90px)}}
+@keyframes aparece{from{opacity:0;transform:translateY(16px)}}
+@keyframes parpadeo{50%{transform:scaleY(.1)}}
+@media (max-width:760px){
+  .hero .envoltura{grid-template-columns:1fr}
+  .hero .acciones{padding-bottom:0}
+  .escena{height:270px;margin-top:1rem}
+  .luna-grande{width:440px;bottom:-250px}
+  .gato{width:140px;bottom:178px}
+}
+
+/* Secciones */
+.seccion{padding:clamp(3rem,7vw,5.5rem) 0;scroll-margin-top:70px}
+.seccion+.seccion{border-top:1px solid rgba(51,64,107,.5)}
+.titulo-seccion{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.75rem 2rem;margin-bottom:2rem}
+.titulo-seccion h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.titulo-seccion p{margin:.5rem 0 0;color:var(--suave);max-width:52ch}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+
+/* Tarjeta de producto */
+.tarjeta{position:relative;display:flex;flex-direction:column;background:var(--cielo);border-radius:var(--r-lg);padding:1rem 1rem 1.15rem;box-shadow:var(--sombra)}
+.tarjeta .foto{position:relative;display:block;aspect-ratio:1/.86;border-radius:var(--r-md);background:radial-gradient(120% 80% at 50% 0%,var(--cielo2),transparent 70%);overflow:hidden;text-decoration:none}
+.tarjeta .foto::after{content:"";position:absolute;left:14%;right:14%;bottom:9%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(236,232,222,.32),rgba(236,232,222,.08) 70%,transparent)}
+.tarjeta .foto img{position:absolute;inset:6% 10% 10%;width:80%;height:84%;object-fit:contain;z-index:1}
+.tarjeta .foto img.real{inset:0;width:100%;height:100%;object-fit:cover}
+.tarjeta .foto.con-foto::after{display:none}
+.oferta{position:absolute;z-index:2;top:.7rem;left:.7rem;background:var(--rosa);color:#2A1020;font-weight:700;font-size:.82rem;padding:.25rem .6rem;border-radius:999px}
+.tarjeta h3{font-size:1.3rem;margin:1rem .2rem .25rem}
+.tarjeta h3 a{text-decoration:none}
+.tarjeta .desc{margin:0 .2rem;color:var(--suave);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem .2rem 0}
+.chip{font-size:.82rem;font-weight:500;padding:.2rem .6rem;border-radius:999px;background:var(--cielo2);color:var(--luna)}
+.precio{display:flex;align-items:baseline;gap:.6rem;margin:auto .2rem 0;padding-top:.9rem}
+.precio b{font:600 1.55rem/1 var(--titulos)}
+.precio s{color:var(--crater);font-size:.95rem}
+.precio .pronto{font:500 1.05rem/1.3 var(--texto);color:var(--suave)}
+.pie-tarjeta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.9rem .2rem 0}
+.stock{display:flex;align-items:center;gap:.45rem;font-size:.88rem;color:var(--suave)}
+.stock.poco{color:var(--rosa)}
+.stock.cero{color:var(--crater)}
+.fase{width:20px;height:20px;flex:none}
+.tarjeta .btn{min-height:44px;padding:.55rem 1.1rem}
+.bateria{display:inline-flex;align-items:center;gap:.35rem}
+.bateria i{position:relative;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;opacity:.9}
+.bateria i::before{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:calc(var(--b) * 0.17px);max-width:17px;border-radius:1px;background:var(--verde)}
+.bateria i::after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:4px;border-radius:0 1px 1px 0;background:currentColor}
+
+.vacio{background:var(--cielo);border-radius:var(--r-lg);padding:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem}
+.vacio p{margin:0;max-width:52ch;color:var(--suave)}
+.vacio strong{display:block;color:var(--luna);font:600 1.3rem/1.2 var(--titulos);margin-bottom:.35rem}
+
+/* Vende tu iPhone */
+.vende{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.vende .pasos{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1rem}
+.vende .pasos li{display:grid;grid-template-columns:36px 1fr;gap:.8rem;align-items:start;color:var(--suave)}
+.vende .pasos b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cielo2);color:var(--luna);font-family:var(--titulos)}
+.vende .pasos strong{display:block;color:var(--luna)}
+.formulario{background:var(--cielo);border-radius:var(--r-lg);padding:clamp(1.25rem,3vw,2rem);box-shadow:var(--sombra)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1rem}
+.campo{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.campo.ancho{grid-column:1/-1}
+.campo>label,.campo>.etq{font-weight:600;font-size:.93rem}
+.campo small{color:var(--suave);font-size:.84rem}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;min-height:48px;padding:.65rem .9rem;border-radius:var(--r-sm);border:1.5px solid var(--borde);background:var(--noche);font-size:16px;outline:none;transition:border-color .15s}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B9BBD0' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.4rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.45rem}
+.opciones label{position:relative}
+.opciones input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opciones span{display:inline-block;padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--borde);font-size:.93rem;font-weight:500;cursor:pointer;transition:background-color .15s,border-color .15s}
+.opciones input:checked+span{background:var(--luna);border-color:var(--luna);color:var(--noche)}
+.opciones input:focus-visible+span{outline:3px solid var(--rosa);outline-offset:2px}
+.fotos-subidas{display:flex;flex-wrap:wrap;gap:.6rem}
+.fotos-subidas figure{position:relative;margin:0;width:74px;height:74px;border-radius:12px;overflow:hidden;background:var(--noche)}
+.fotos-subidas img{width:100%;height:100%;object-fit:cover}
+.fotos-subidas button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,22,48,.85);cursor:pointer;line-height:1}
+.subir{display:grid;place-items:center;width:74px;height:74px;border-radius:12px;border:1.5px dashed var(--borde);cursor:pointer;color:var(--suave);font-size:1.6rem}
+.subir input{display:none}
+.aviso{margin-top:1rem;padding:.8rem 1rem;border-radius:var(--r-sm);background:rgba(255,154,154,.12);color:var(--rojo);font-weight:500}
+.aviso:empty{display:none}
+.enviar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.4rem}
+.enviar small{color:var(--suave)}
+.listo{text-align:left}
+.listo h3{font-size:1.7rem;margin:1rem 0 .5rem}
+.listo p{color:var(--suave);margin:0 0 1.4rem}
+@media (max-width:860px){.vende{grid-template-columns:1fr}}
+@media (max-width:520px){.campos{grid-template-columns:1fr}}
+
+/* Garantía */
+.garantia{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start;background:var(--cielo);border-radius:var(--r-lg);padding:clamp(1.25rem,3vw,2rem)}
+.garantia img{width:72px}
+.garantia h2{font-size:1.7rem;margin-bottom:.6rem}
+.garantia p{margin:0;color:var(--suave);max-width:70ch;white-space:pre-line}
+
+/* Pie */
+.pie{padding:2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom));color:var(--suave);font-size:.93rem}
+.pie .envoltura{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.pie nav{display:flex;flex-wrap:wrap;gap:1.2rem}
+.pie a{text-decoration:none}
+@media (hover:hover){.pie a:hover{color:var(--luna)}}
+
+/* Carrito */
+dialog.carro{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(420px,100vw);padding:0;border:0;background:var(--noche);color:var(--luna);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+dialog.carro::backdrop{background:rgba(5,8,20,.6)}
+dialog.carro[open]{animation:entra .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{transform:translateX(40px);opacity:.4}}
+.carro-int{display:flex;flex-direction:column;height:100%;padding:calc(1.2rem + env(safe-area-inset-top)) 1.25rem calc(1.2rem + env(safe-area-inset-bottom))}
+.carro-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.carro-cab h2{font-size:1.6rem}
+.cerrar{width:44px;height:44px;border-radius:50%;border:0;background:var(--cielo);cursor:pointer;font-size:1.3rem}
+.lineas{flex:1;overflow:auto;display:grid;align-content:start;gap:.75rem;margin:0 -.25rem;padding:0 .25rem}
+.linea{display:grid;grid-template-columns:64px 1fr auto;gap:.8rem;align-items:center;background:var(--cielo);border-radius:var(--r-md);padding:.6rem}
+.linea img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:var(--cielo2)}
+.linea img.real{object-fit:cover}
+.linea b{display:block;font-weight:600}
+.linea small{color:var(--suave)}
+.cantidad{display:flex;align-items:center;gap:.15rem;background:var(--noche);border-radius:999px;padding:3px}
+.cantidad button{width:34px;height:34px;border-radius:50%;border:0;background:var(--cielo2);cursor:pointer;font-size:1.1rem;line-height:1}
+.cantidad button[disabled]{opacity:.35;cursor:not-allowed}
+.cantidad span{min-width:26px;text-align:center;font-weight:600}
+.totales{border-top:1px solid var(--borde);padding-top:1rem;margin-top:1rem;display:grid;gap:.35rem}
+.totales div{display:flex;justify-content:space-between;color:var(--suave)}
+.totales .total{color:var(--luna);font:600 1.35rem/1.3 var(--titulos);margin-top:.3rem}
+.carro-vacio{text-align:center;color:var(--suave);padding:3rem 1rem}
+.carro-vacio img{width:96px;margin:0 auto 1rem;opacity:.9}
+
+/* Vistas: producto, pago, pedido */
+.vista{padding:clamp(1.5rem,4vw,3rem) 0 4rem}
+.volver{display:inline-flex;align-items:center;gap:.4rem;color:var(--suave);text-decoration:none;margin-bottom:1.5rem;font-weight:500}
+.detalle{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.galeria .principal{position:relative;aspect-ratio:1;border-radius:var(--r-lg);background:radial-gradient(100% 70% at 50% 10%,var(--cielo2),var(--cielo));overflow:hidden}
+.galeria .principal img{width:100%;height:100%;object-fit:contain;padding:10%}
+.galeria .principal img.real{object-fit:cover;padding:0}
+.miniaturas{display:flex;gap:.6rem;margin-top:.75rem;overflow-x:auto}
+.miniaturas button{flex:none;width:70px;height:70px;border-radius:14px;border:2px solid transparent;background:var(--cielo);padding:0;overflow:hidden;cursor:pointer}
+.miniaturas button[aria-current=true]{border-color:var(--rosa)}
+.miniaturas img{width:100%;height:100%;object-fit:cover}
+.info h1{font-size:clamp(2rem,4.5vw,3rem)}
+.info .precio{margin:1rem 0 0;padding:0}
+.info .precio b{font-size:2rem}
+.info .desc{color:var(--suave);margin:1.1rem 0 0;white-space:pre-line}
+.ficha{margin:1.4rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.5rem;background:var(--cielo);border-radius:var(--r-md);padding:1.1rem 1.25rem}
+.ficha dt{color:var(--suave)}
+.ficha dd{margin:0;font-weight:600}
+.comprar{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.5rem}
+@media (max-width:760px){.detalle{grid-template-columns:1fr}}
+
+.pago{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.pago h1,.pedido h1{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:1.5rem}
+.bloque{background:var(--cielo);border-radius:var(--r-lg);padding:clamp(1.15rem,3vw,1.75rem);margin-bottom:1.25rem}
+.bloque h2{font-size:1.3rem;margin-bottom:1rem}
+.resumen{position:sticky;top:90px}
+.resumen .linea{background:var(--cielo2)}
+.metodo{display:flex;gap:.9rem;align-items:center;padding:1rem;border-radius:var(--r-md);border:1.5px solid var(--luna)}
+.metodo svg{width:28px;height:28px;flex:none}
+.metodo p{margin:.15rem 0 0;color:var(--suave);font-size:.92rem}
+@media (max-width:860px){.pago{grid-template-columns:1fr}.resumen{position:static}}
+
+.pedido{max-width:720px}
+.estado{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .85rem;border-radius:999px;background:var(--cielo2);font-weight:600;font-size:.92rem;margin-bottom:1rem}
+.estado.pagado,.estado.enviado,.estado.entregado{background:rgba(155,227,185,.15);color:var(--verde)}
+.estado.cancelado{background:rgba(255,154,154,.12);color:var(--rojo)}
+.monto{font:600 clamp(2.4rem,7vw,3.4rem)/1 var(--titulos);margin:.3rem 0 1rem}
+.datos-banco{display:grid;gap:.15rem;margin:0}
+.datos-banco div{display:grid;grid-template-columns:8.5rem 1fr auto;align-items:center;gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--borde)}
+.datos-banco div:last-child{border-bottom:0}
+.datos-banco dt{color:var(--suave);font-size:.92rem}
+.datos-banco dd{margin:0;font-weight:600;word-break:break-word}
+.copiar{border:0;background:var(--cielo2);border-radius:999px;padding:.35rem .8rem;cursor:pointer;font-size:.85rem;font-weight:600;min-height:34px}
+@media (max-width:520px){.datos-banco div{grid-template-columns:1fr auto}.datos-banco dt{grid-column:1/-1}}
+
+.caida{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:rgba(244,169,196,.1);border:1px solid rgba(244,169,196,.35);border-radius:var(--r-md);padding:1rem 1.25rem;margin-top:1.5rem}
+.caida p{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom));translate:-50% 0;z-index:50;background:var(--luna);color:var(--noche);font-weight:600;padding:.8rem 1.2rem;border-radius:999px;box-shadow:var(--sombra);opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.ver{opacity:1;transform:none}
+.cargando{color:var(--suave);padding:2rem 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="luna-clip"><circle cx="10" cy="10" r="8"/></clipPath></defs></svg>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="LunaPhone, inicio"><img src="img/logo.svg" alt="" width="40" height="40">LunaPhone</a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#audifonos">Audífonos</a>
+      <a href="#reacondicionados">iPhone reacondicionados</a>
+      <a href="#vende">Vende tu iPhone</a>
+      <a href="#garantia">Garantía</a>
+    </nav>
+    <button class="btn-carro" id="abrirCarro" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="cuenta" id="cuenta"></span>
+    </button>
+  </div>
+  <nav class="menu-movil" aria-label="Secciones">
+    <a href="#audifonos">Audífonos</a>
+    <a href="#reacondicionados">Reacondicionados</a>
+    <a href="#vende">Vende tu iPhone</a>
+    <a href="#garantia">Garantía</a>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="hero" id="inicio">
+    <div class="estrellas" aria-hidden="true"></div>
+    <div class="envoltura">
+      <div>
+        <h1>AirBuds, accesorios e iPhone reacondicionados</h1>
+        <p>Compra con envío a todo Chile y paga por transferencia. Si quieres cambiar de iPhone, también compramos el tuyo.</p>
+        <div class="acciones">
+          <a class="btn btn-luna" href="#audifonos">Ver audífonos</a>
+          <a class="btn btn-linea" href="#vende">Cotizar mi iPhone</a>
+        </div>
+      </div>
+      <div class="escena" aria-hidden="true">
+        <div class="luna-grande"></div>
+        <svg class="gato" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg"><path d="M78 98c11-5 15-20 10-33-2-5-7-4-6 1 3 10 0 20-8 25z" fill="#F7F5F0"/><ellipse cx="58" cy="84" rx="21" ry="20" fill="#F7F5F0"/><path d="M38 46l2.5-21 15 13.5zM78 46l-2.5-21-15 13.5z" fill="#F7F5F0"/><path d="M42.5 41l1.2-11 8 7.4zM73.5 41l-1.2-11-8 7.4z" fill="#F4A9C4"/><circle cx="58" cy="54" r="21" fill="#F7F5F0"/><g class="ojo"><circle cx="50" cy="53" r="5.6" fill="#0F1630"/><circle cx="51.8" cy="51" r="1.6" fill="#fff"/></g><g class="ojo"><circle cx="66" cy="53" r="5.6" fill="#0F1630"/><circle cx="67.8" cy="51" r="1.6" fill="#fff"/></g><path d="M55.6 61.5h4.8l-2.4 3z" fill="#F4A9C4"/><ellipse cx="49" cy="102" rx="7.5" ry="4.2" fill="#fff"/><ellipse cx="67" cy="102" rx="7.5" ry="4.2" fill="#fff"/></svg>
+      </div>
+    </div>
+    <div class="horizonte"><div class="envoltura garantias">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg><span id="txtEnvio">Envíos a todo Chile</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>7 días de garantía por fallas</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l8-5 8 5M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg>Pago por transferencia</span>
+    </div></div>
+  </section>
+
+  <div id="catalogo"><p class="envoltura cargando">Cargando productos…</p></div>
+
+  <section class="seccion" id="vende">
+    <div class="envoltura vende">
+      <div>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem)">Vende tu iPhone</h2>
+        <p style="color:var(--suave);max-width:40ch;margin:.7rem 0 0">Compramos desde el iPhone 11 hasta el último modelo. Cuéntanos cómo está y te mandamos una oferta por WhatsApp.</p>
+        <ol class="pasos">
+          <li><b>1</b><span><strong>Completa el formulario</strong>Modelo, capacidad, batería y estado. Las fotos ayudan a darte un mejor precio.</span></li>
+          <li><b>2</b><span><strong>Te escribimos con una oferta</strong>Revisamos los datos y te contactamos por WhatsApp.</span></li>
+          <li><b>3</b><span><strong>Coordinamos la entrega y el pago</strong>Si aceptas, revisamos el equipo y te pagamos.</span></li>
+        </ol>
+      </div>
+      <form class="formulario" id="formVende" novalidate>
+        <div class="campos">
+          <div class="campo"><label for="vModelo">Modelo</label><select id="vModelo" name="modelo" required><option value="">Elige tu iPhone</option></select></div>
+          <div class="campo" id="vCapCampo"><label for="vCapacidad">Capacidad</label><select id="vCapacidad" name="capacidad"><option value="">Primero elige el modelo</option></select></div>
+          <div class="campo"><label for="vColor">Color</label><input type="text" id="vColor" name="color" autocomplete="off"></div>
+          <div class="campo"><label for="vBateria">Condición de la batería (%)</label><input type="number" id="vBateria" name="bateria" min="0" max="100" inputmode="numeric"><small>Ajustes &gt; Batería &gt; Estado de la batería</small></div>
+          <div class="campo ancho"><span class="etq" id="ePantalla">Pantalla</span><div class="opciones" role="radiogroup" aria-labelledby="ePantalla">
+            <label><input type="radio" name="pantalla" value="Impecable"><span>Impecable</span></label>
+            <label><input type="radio" name="pantalla" value="Rayas leves"><span>Rayas leves</span></label>
+            <label><input type="radio" name="pantalla" value="Trizada"><span>Trizada</span></label>
+            <label><input type="radio" name="pantalla" value="Con manchas o líneas"><span>Con manchas o líneas</span></label></div></div>
+          <div class="campo ancho"><span class="etq" id="eCarcasa">Carcasa y bordes</span><div class="opciones" role="radiogroup" aria-labelledby="eCarcasa">
+            <label><input type="radio" name="carcasa" value="Impecable"><span>Impecable</span></label>
+            <label><input type="radio" name="carcasa" value="Detalles leves"><span>Detalles leves</span></label>
+            <label><input type="radio" name="carcasa" value="Golpes o vidrio trasero roto"><span>Golpes o vidrio trasero roto</span></label></div></div>
+          <div class="campo"><span class="etq" id="eFace">¿Funciona Face ID o Touch ID?</span><div class="opciones" role="radiogroup" aria-labelledby="eFace">
+            <label><input type="radio" name="faceid" value="Sí"><span>Sí</span></label>
+            <label><input type="radio" name="faceid" value="No"><span>No</span></label></div></div>
+          <div class="campo"><span class="etq" id="eCaja">¿Tienes la caja?</span><div class="opciones" role="radiogroup" aria-labelledby="eCaja">
+            <label><input type="radio" name="caja" value="Sí"><span>Sí</span></label>
+            <label><input type="radio" name="caja" value="No"><span>No</span></label></div></div>
+          <div class="campo ancho"><label for="vRep">¿Le han cambiado alguna pieza?</label><input type="text" id="vRep" name="reparaciones" placeholder="Por ejemplo: pantalla o batería no original"></div>
+          <div class="campo ancho"><span class="etq">Fotos (hasta 4)</span><div class="fotos-subidas" id="vFotos"><label class="subir" aria-label="Agregar foto">+<input type="file" accept="image/*" multiple id="vFotoInput"></label></div></div>
+          <div class="campo ancho"><label for="vComent">Comentarios</label><textarea id="vComent" name="comentario"></textarea></div>
+          <div class="campo"><label for="vNombre">Tu nombre</label><input type="text" id="vNombre" name="nombre" autocomplete="name" required></div>
+          <div class="campo"><label for="vTel">Tu WhatsApp</label><input type="tel" id="vTel" name="telefono" autocomplete="tel" placeholder="+56 9" required></div>
+          <div class="campo ancho"><label for="vComuna">Comuna</label><input type="text" id="vComuna" name="comuna" autocomplete="address-level2"></div>
+        </div>
+        <p class="aviso" id="vAviso" role="alert"></p>
+        <div class="enviar"><button class="btn btn-rosa" type="submit" id="vEnviar">Enviar cotización</button><small>Te respondemos por WhatsApp.</small></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="seccion" id="garantia">
+    <div class="envoltura garantia">
+      <img src="img/logo.svg" alt="">
+      <div><h2>Garantía y cambios</h2><p id="txtGarantia">Todos los productos tienen 7 días de garantía desde la compra por fallas técnicas.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© <span id="anio"></span> LunaPhone · Chile</span>
+    <nav id="redes" aria-label="Contacto"><a href="https://www.instagram.com/lunaphone_cl/" target="_blank" rel="noopener">Instagram</a></nav>
+  </div>
+</footer>
+
+<dialog class="carro" id="carro" aria-labelledby="carroTitulo">
+  <div class="carro-int">
+    <div class="carro-cab"><h2 id="carroTitulo">Tu carrito</h2><button class="cerrar" id="cerrarCarro" aria-label="Cerrar carrito">×</button></div>
+    <div class="lineas" id="lineas"></div>
+    <div id="carroPie"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const SERV = window.LUNA_SERVIDOR;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const pesos = n => '$' + Math.round(n).toLocaleString('es-CL');
+const src = f => f && f.startsWith('fotos/') ? SERV + '/' + f : (f || 'img/iphone.svg');
+const esReal = f => !!f && f.startsWith('fotos/');
+const guardarLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const leerLocal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+
+let T = null;            // datos de la tienda
+let carrito = leerLocal('luna-carrito', []);
+const SECCIONES = [
+  { cat: 'audifonos', id: 'audifonos', titulo: 'Audífonos', texto: 'AirBuds listos para despacho.' },
+  { cat: 'reacondicionados', id: 'reacondicionados', titulo: 'iPhone reacondicionados', texto: 'Revisados uno por uno. Cada equipo muestra su capacidad, condición y estado de batería.' },
+  { cat: 'celulares', id: 'celulares', titulo: 'Celulares', texto: '' },
+  { cat: 'accesorios', id: 'accesorios', titulo: 'Accesorios', texto: '' },
+];
+
+/* ---------- estrellas del hero ---------- */
+(() => {
+  const cont = $('.estrellas'); let h = '', s = 7;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 22; i++) h += `<i style="left:${(50 + rnd() * 50).toFixed(1)}%;top:${(rnd() * 60).toFixed(1)}%;opacity:${(.25 + rnd() * .55).toFixed(2)};transform:scale(${(.6 + rnd() * .9).toFixed(2)})"></i>`;
+  cont.innerHTML = h;
+  $('#anio').textContent = new Date().getFullYear();
+})();
+
+/* ---------- utilidades ---------- */
+function fase(stock) {
+  const d = stock >= 10 ? 17 : stock >= 5 ? 12 : stock >= 2 ? 8 : stock === 1 ? 4.5 : 0;
+  return `<svg class="fase" viewBox="0 0 20 20" aria-hidden="true"><g clip-path="url(#luna-clip)"><circle cx="10" cy="10" r="8" fill="#ECE8DE"/><circle cx="${10 - d}" cy="10" r="8.4" fill="#273257"/></g><circle cx="10" cy="10" r="8" fill="none" stroke="#ECE8DE" stroke-opacity=".55" stroke-width="1.2"/></svg>`;
+}
+function textoStock(n) { return n <= 0 ? 'Agotado' : n === 1 ? 'Queda 1' : n < 10 ? `Quedan ${n}` : 'Hay stock'; }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('ver'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('ver'), 2200); }
+function whatsUrl(texto) {
+  const n = (T && T.ajustes.whatsapp || '').replace(/[^\d]/g, '');
+  if (n) return 'https://wa.me/' + n + (texto ? '?text=' + encodeURIComponent(texto) : '');
+  return 'https://ig.me/m/' + ((T && T.ajustes.instagram) || 'lunaphone_cl');
+}
+const contactoTexto = () => (T && T.ajustes.whatsapp) ? 'Escribir por WhatsApp' : 'Escribir por Instagram';
+async function api(ruta, opc = {}) {
+  const r = await fetch(SERV + ruta, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opc));
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || 'No pudimos conectar con la tienda.'), { datos: d, status: r.status });
+  return d;
+}
+const producto = id => T && T.productos.find(p => p.id === id);
+const enCarro = id => (carrito.find(l => l.id === id) || {}).cant || 0;
+
+/* ---------- catálogo ---------- */
+function tarjeta(p) {
+  const f = (p.fotos || [])[0], real = esReal(f), d = p.detalles || {};
+  const desc = p.categoria === 'reacondicionados' || p.categoria === 'celulares'
+    ? `<div class="chips">${d.capacidad ? `<span class="chip">${esc(d.capacidad)}</span>` : ''}${d.color ? `<span class="chip">${esc(d.color)}</span>` : ''}${d.condicion ? `<span class="chip">${esc(d.condicion)}</span>` : ''}${d.bateria !== '' && d.bateria != null ? `<span class="chip bateria" style="--b:${+d.bateria}"><i></i>${+d.bateria}%</span>` : ''}</div>`
+    : (p.descripcion ? `<p class="desc">${esc(p.descripcion.split('\n')[0])}</p>` : '');
+  const descuento = p.precio && p.precioAntes > p.precio ? Math.round((1 - p.precio / p.precioAntes) * 100) : 0;
+  const precio = p.precio == null ? `<span class="pronto">Precio pronto</span>` : `<b>${pesos(p.precio)}</b>${descuento ? `<s>${pesos(p.precioAntes)}</s>` : ''}`;
+  const boton = p.precio == null
+    ? `<a class="btn btn-linea" href="${whatsUrl('Hola, quiero saber el precio de ' + p.nombre)}" target="_blank" rel="noopener">Consultar</a>`
+    : `<button class="btn btn-luna" data-agregar="${esc(p.id)}" ${p.stock <= enCarro(p.id) ? 'disabled' : ''}>${p.stock <= 0 ? 'Agotado' : 'Agregar'}</button>`;
+  return `<article class="tarjeta">
+    <a class="foto${real ? ' con-foto' : ''}" href="#/p/${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${descuento ? `<span class="oferta">−${descuento}%</span>` : ''}<img class="${real ? 'real' : ''}" src="${esc(src(f))}" alt="" loading="lazy"></a>
+    <h3><a href="#/p/${esc(p.id)}">${esc(p.nombre)}</a></h3>${desc}
+    <div class="precio">${precio}</div>
+    <div class="pie-tarjeta"><span class="stock ${p.stock <= 0 ? 'cero' : p.stock < 5 ? 'poco' : ''}">${fase(p.stock)}${textoStock(p.stock)}</span>${boton}</div>
+  </article>`;
+}
+function ordenar(a, b) { return (b.stock > 0) - (a.stock > 0) || (b.destacado - a.destacado) || (a.orden - b.orden) || a.nombre.localeCompare(b.nombre); }
+function pintarCatalogo() {
+  const c = $('#catalogo');
+  if (!T) return;
+  let h = '';
+  for (const s of SECCIONES) {
+    const lista = T.productos.filter(p => p.categoria === s.cat).sort(ordenar);
+    if (!lista.length && s.cat !== 'reacondicionados') continue;
+    h += `<section class="seccion" id="${s.id}"><div class="envoltura">
+      <div class="titulo-seccion"><div><h2>${s.titulo}</h2>${s.texto ? `<p>${s.texto}</p>` : ''}</div></div>
+      ${lista.length ? `<div class="grilla">${lista.map(tarjeta).join('')}</div>` :
+        `<div class="vacio"><p><strong>Pronto llegan los primeros</strong>Estamos preparando iPhone reacondicionados. Si buscas un modelo en particular, escríbenos y te avisamos cuando llegue.</p><a class="btn btn-linea" href="${whatsUrl('Hola, busco un iPhone reacondicionado: ')}" target="_blank" rel="noopener">${contactoTexto()}</a></div>`}
+    </div></section>`;
+  }
+  c.innerHTML = h;
+}
+function pintarAjustes() {
+  const A = T.ajustes;
+  $('#txtEnvio').textContent = A.envioCosto ? `${A.envioTexto || 'Envíos a todo Chile'} (${pesos(A.envioCosto)})` : `${A.envioTexto || 'Envíos a todo Chile'}, gratis`;
+  if (A.garantia) $('#txtGarantia').textContent = A.garantia;
+  let r = `<a href="https://www.instagram.com/${esc(A.instagram || 'lunaphone_cl')}/" target="_blank" rel="noopener">Instagram</a>`;
+  if (A.whatsapp) r += `<a href="${whatsUrl('Hola LunaPhone')}" target="_blank" rel="noopener">WhatsApp</a>`;
+  if (A.correo) r += `<a href="mailto:${esc(A.correo)}">${esc(A.correo)}</a>`;
+  $('#redes').innerHTML = r;
+  // modelos para cotizar
+  const sel = $('#vModelo'), val = sel.value;
+  sel.innerHTML = '<option value="">Elige tu iPhone</option>' + A.modelos.map(m => `<option>${esc(m.nombre)}</option>`).join('');
+  sel.value = val;
+}
+async function cargar() {
+  try {
+    T = await api('/api/tienda');
+    // ajusta el carrito al stock real
+    carrito = carrito.filter(l => producto(l.id) && producto(l.id).precio != null).map(l => ({ id: l.id, cant: Math.min(l.cant, producto(l.id).stock) })).filter(l => l.cant > 0);
+    guardarLocal('luna-carrito', carrito);
+    pintarAjustes();
+    ruta();
+  } catch (e) {
+    const msg = `<div class="envoltura caida"><p>No pudimos cargar el stock en este momento. Intenta de nuevo en unos minutos o escríbenos por Instagram.</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-luna" onclick="cargar()">Reintentar</button><a class="btn btn-linea" href="https://ig.me/m/lunaphone_cl" target="_blank" rel="noopener">Instagram</a></div></div>`;
+    if (location.hash.startsWith('#/')) $('#app').innerHTML = `<div class="vista">${msg}</div>`; else $('#catalogo').innerHTML = msg;
+  }
+  pintarCuenta();
+}
+
+/* ---------- carrito ---------- */
+function pintarCuenta() { const n = carrito.reduce((s, l) => s + l.cant, 0); $('#cuenta').textContent = n || ''; $('#abrirCarro').setAttribute('aria-label', n ? `Abrir carrito, ${n} producto${n > 1 ? 's' : ''}` : 'Abrir carrito'); }
+function totales() {
+  const sub = carrito.reduce((s, l) => s + (producto(l.id)?.precio || 0) * l.cant, 0);
+  const envio = T ? (T.ajustes.envioCosto || 0) : 0;
+  return { sub, envio, total: sub + envio };
+}
+function agregar(id, cant = 1) {
+  const p = producto(id); if (!p || p.precio == null) return;
+  const l = carrito.find(x => x.id === id), actual = l ? l.cant : 0;
+  if (actual + cant > p.stock) { toast(p.stock ? `Solo quedan ${p.stock}` : 'Se agotó'); return; }
+  if (l) l.cant += cant; else carrito.push({ id, cant });
+  guardarLocal('luna-carrito', carrito); pintarCuenta();
+  const b = $('#abrirCarro'); b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta');
+  toast(`${p.nombre} agregado al carrito`);
+  refrescarBotones();
+}
+function cambiar(id, d) {
+  const l = carrito.find(x => x.id === id), p = producto(id); if (!l || !p) return;
+  l.cant = Math.max(0, Math.min(p.stock, l.cant + d));
+  carrito = carrito.filter(x => x.cant > 0);
+  guardarLocal('luna-carrito', carrito); pintarCuenta(); pintarCarro(); refrescarBotones();
+  if (location.hash === '#/pago') vistaPago();
+}
+function refrescarBotones() {
+  document.querySelectorAll('[data-agregar]').forEach(b => { const p = producto(b.dataset.agregar); if (p) b.disabled = p.stock <= enCarro(p.id); });
+}
+function lineaHtml(l, editable) {
+  const p = producto(l.id); if (!p) return '';
+  const f = (p.fotos || [])[0];
+  return `<div class="linea"><img class="${esReal(f) ? 'real' : ''}" src="${esc(src(f))}" alt=""><div><b>${esc(p.nombre)}</b><small>${pesos(p.precio)}${editable ? '' : ` × ${l.cant}`}</small></div>
+    ${editable ? `<div class="cantidad"><button data-menos="${esc(l.id)}" aria-label="Quitar uno">−</button><span aria-label="Cantidad">${l.cant}</span><button data-mas="${esc(l.id)}" aria-label="Agregar uno" ${l.cant >= p.stock ? 'disabled' : ''}>+</button></div>` : `<b>${pesos(p.precio * l.cant)}</b>`}</div>`;
+}
+function filasTotales() {
+  const t = totales();
+  return `<div class="totales"><div><span>Productos</span><span>${pesos(t.sub)}</span></div><div><span>Envío</span><span>${t.envio ? pesos(t.envio) : 'Gratis'}</span></div><div class="total"><span>Total</span><span>${pesos(t.total)}</span></div></div>`;
+}
+function pintarCarro() {
+  if (!carrito.length) {
+    $('#lineas').innerHTML = `<div class="carro-vacio"><img src="img/logo.svg" alt=""><p>Tu carrito está vacío.</p></div>`;
+    $('#carroPie').innerHTML = `<a class="btn btn-luna" style="width:100%" href="#audifonos" data-cerrar>Ver audífonos</a>`;
+    return;
+  }
+  $('#lineas').innerHTML = carrito.map(l => lineaHtml(l, true)).join('');
+  $('#carroPie').innerHTML = filasTotales() + `<a class="btn btn-rosa" style="width:100%;margin-top:1rem" href="#/pago" data-cerrar>Ir a pagar</a>`;
+}
+$('#abrirCarro').addEventListener('click', () => { pintarCarro(); $('#carro').showModal(); });
+$('#cerrarCarro').addEventListener('click', () => $('#carro').close());
+$('#carro').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.close();
+  if (e.target.closest('[data-cerrar]')) $('#carro').close();
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-agregar]'); if (a) { agregar(a.dataset.agregar, Number(a.dataset.cant || 1)); return; }
+  const m = e.target.closest('[data-mas]'); if (m) return cambiar(m.dataset.mas, 1);
+  const n = e.target.closest('[data-menos]'); if (n) return cambiar(n.dataset.menos, -1);
+  const c = e.target.closest('[data-copiar]'); if (c) { navigator.clipboard?.writeText(c.dataset.copiar).then(() => toast('Copiado')); }
+});
+
+/* ---------- rutas ---------- */
+let inicioHtml = null;
+function ruta() {
+  const h = location.hash;
+  if (!h.startsWith('#/')) {
+    if (inicioHtml !== null) { $('#app').innerHTML = inicioHtml; inicioHtml = null; prepararVende(); pintarAjustes(); }
+    pintarCatalogo();
+    const el = h && h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1)));
+    if (el) requestAnimationFrame(() => el.scrollIntoView());
+    return;
+  }
+  if (inicioHtml === null) { guardarFormVende(); inicioHtml = $('#app').innerHTML; }
+  window.scrollTo(0, 0);
+  let m;
+  if ((m = /^#\/p\/([a-z0-9-]+)$/.exec(h))) return vistaProducto(m[1]);
+  if (h === '#/pago') return vistaPago();
+  if ((m = /^#\/pedido\/(\d+)\/([a-f0-9]+)$/.exec(h))) return vistaPedido(m[1], m[2]);
+  location.hash = '#inicio';
+}
+window.addEventListener('hashchange', ruta);
+const volverA = (dest, txt) => `<a class="volver" href="${dest}">‹ ${txt}</a>`;
+
+function vistaProducto(id) {
+  const p = producto(id);
+  if (!p) { $('#app').innerHTML = `<div class="vista envoltura">${volverA('#inicio', 'Volver a la tienda')}<p>Este producto ya no está disponible.</p></div>`; return; }
+  const fotos = p.fotos && p.fotos.length ? p.fotos : ['img/iphone.svg'], d = p.detalles || {};
+  const filas = [['Modelo', d.modelo], ['Capacidad', d.capacidad], ['Color', d.color], ['Condición', d.condicion], ['Batería', d.bateria !== '' && d.bateria != null ? d.bateria + '%' : ''], ['Garantía', d.garantia], ['Incluye', d.incluye]].filter(x => x[1]);
+  const descuento = p.precio && p.precioAntes > p.precio;
+  const seccion = SECCIONES.find(s => s.cat === p.categoria) || SECCIONES[0];
+  $('#app').innerHTML = `<div class="vista"><div class="envoltura">${volverA('#' + seccion.id, seccion.titulo)}
+    <div class="detalle">
+      <div class="galeria"><div class="principal"><img id="fotoGrande" class="${esReal(fotos[0]) ? 'real' : ''}" src="${esc(src(fotos[0]))}" alt="${esc(p.nombre)}"></div>
+        ${fotos.length > 1 ? `<div class="miniaturas">${fotos.map((f, i) => `<button data-foto="${i}" aria-current="${i === 0}" aria-label="Foto ${i + 1}"><img src="${esc(src(f))}" alt=""></button>`).join('')}</div>` : ''}</div>
+      <div class="info">
+        <h1>${esc(p.nombre)}</h1>
+        <div class="precio">${p.precio == null ? '<span class="pronto">Precio pronto</span>' : `<b>${pesos(p.precio)}</b>${descuento ? `<s>${pesos(p.precioAntes)}</s>` : ''}`}</div>
+        <p class="stock ${p.stock <= 0 ? 'cero' : p.stock < 5 ? 'poco' : ''}" style="margin-top:.8rem">${fase(p.stock)}${textoStock(p.stock)}</p>
+        ${p.descripcion ? `<p class="desc">${esc(p.descripcion)}</p>` : ''}
+        ${filas.length ? `<dl class="ficha">${filas.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+        <div class="comprar">${p.precio == null
+          ? `<a class="btn btn-luna" href="${whatsUrl('Hola, quiero saber el precio de ' + p.nombre)}" target="_blank" rel="noopener">Consultar precio</a>`
+          : `<button class="btn btn-luna" data-agregar="${esc(p.id)}" ${p.stock <= enCarro(p.id) ? 'disabled' : ''}>${p.stock <= 0 ? 'Agotado' : 'Agregar al carrito'}</button><a class="btn btn-linea" href="${whatsUrl('Hola, tengo una pregunta sobre ' + p.nombre)}" target="_blank" rel="noopener">Hacer una pregunta</a>`}</div>
+      </div>
+    </div></div></div>`;
+  document.querySelectorAll('[data-foto]').forEach(b => b.addEventListener('click', () => {
+    const f = fotos[+b.dataset.foto], img = $('#fotoGrande');
+    img.src = src(f); img.className = esReal(f) ? 'real' : '';
+    document.querySelectorAll('[data-foto]').forEach(x => x.setAttribute('aria-current', x === b));
+  }));
+}
+
+const REGIONES = ['Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso', 'Metropolitana de Santiago', "Libertador General Bernardo O'Higgins", 'Maule', 'Ñuble', 'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes y la Antártica Chilena'];
+let datosCliente = leerLocal('luna-cliente', {});
+function vistaPago() {
+  if (!carrito.length) { $('#app').innerHTML = `<div class="vista envoltura">${volverA('#inicio', 'Volver a la tienda')}<h1 style="font-size:2rem;margin-bottom:1rem">Tu carrito está vacío</h1><a class="btn btn-luna" href="#audifonos">Ver audífonos</a></div>`; return; }
+  const A = T.ajustes, c = datosCliente, entrega = c.entrega === 'retiro' && A.retiroActivo ? 'retiro' : 'envio';
+  $('#app').innerHTML = `<div class="vista"><div class="envoltura">${volverA('#inicio', 'Seguir comprando')}
+    <div class="pago">
+      <form id="formPago" novalidate>
+        <h1>Finalizar compra</h1>
+        <div class="bloque"><h2>Tus datos</h2><div class="campos">
+          <div class="campo ancho"><label for="cNombre">Nombre y apellido</label><input type="text" id="cNombre" autocomplete="name" value="${esc(c.nombre)}" required></div>
+          <div class="campo"><label for="cTel">Teléfono (WhatsApp)</label><input type="tel" id="cTel" autocomplete="tel" placeholder="+56 9" value="${esc(c.telefono)}" required></div>
+          <div class="campo"><label for="cCorreo">Correo <small>(opcional)</small></label><input type="email" id="cCorreo" autocomplete="email" value="${esc(c.correo)}"></div>
+          <div class="campo"><label for="cRut">RUT <small>(opcional)</small></label><input type="text" id="cRut" value="${esc(c.rut)}"></div>
+        </div></div>
+        <div class="bloque"><h2>Entrega</h2>
+          ${A.retiroActivo ? `<div class="opciones" style="margin-bottom:1rem"><label><input type="radio" name="entrega" value="envio" ${entrega === 'envio' ? 'checked' : ''}><span>Envío a domicilio</span></label><label><input type="radio" name="entrega" value="retiro" ${entrega === 'retiro' ? 'checked' : ''}><span>Retiro</span></label></div><p id="txtRetiro" style="color:var(--suave);margin:0 0 1rem;${entrega === 'retiro' ? '' : 'display:none'}">${esc(A.retiroTexto)}</p>` : ''}
+          <div class="campos" id="camposEnvio" style="${entrega === 'retiro' ? 'display:none' : ''}">
+            <div class="campo"><label for="cRegion">Región</label><select id="cRegion" autocomplete="address-level1"><option value="">Elige tu región</option>${REGIONES.map(r => `<option ${c.region === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>
+            <div class="campo"><label for="cComuna">Comuna</label><input type="text" id="cComuna" autocomplete="address-level2" value="${esc(c.comuna)}"></div>
+            <div class="campo ancho"><label for="cDir">Dirección</label><input type="text" id="cDir" autocomplete="street-address" placeholder="Calle, número, depto." value="${esc(c.direccion)}"></div>
+          </div>
+          <div class="campo ancho" style="margin-top:1rem"><label for="cNotas">Notas para el pedido <small>(opcional)</small></label><textarea id="cNotas"></textarea></div>
+        </div>
+        <div class="bloque"><h2>Pago</h2>
+          <div class="metodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l8-5 8 5M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg><div><b>Transferencia bancaria</b><p>Al confirmar te mostramos los datos de la cuenta. ${A.horasReserva ? `Guardamos tus productos por ${A.horasReserva} horas mientras haces la transferencia.` : ''}</p></div></div>
+        </div>
+        <p class="aviso" id="pAviso" role="alert"></p>
+      </form>
+      <aside class="resumen"><div class="bloque"><h2>Resumen</h2><div style="display:grid;gap:.6rem">${carrito.map(l => lineaHtml(l, true)).join('')}</div>${filasTotales()}
+        <button class="btn btn-rosa" style="width:100%;margin-top:1.2rem" form="formPago" type="submit" id="pConfirmar">Confirmar pedido</button></div></aside>
+    </div></div></div>`;
+  document.querySelectorAll('input[name=entrega]').forEach(r => r.addEventListener('change', () => {
+    const ret = $('input[name=entrega]:checked').value === 'retiro';
+    $('#camposEnvio').style.display = ret ? 'none' : ''; $('#txtRetiro').style.display = ret ? '' : 'none';
+  }));
+  $('#formPago').addEventListener('submit', confirmar);
+}
+async function confirmar(e) {
+  e.preventDefault();
+  const aviso = $('#pAviso'), btn = $('#pConfirmar');
+  const entrega = ($('input[name=entrega]:checked') || {}).value || 'envio';
+  const cliente = { nombre: $('#cNombre').value.trim(), telefono: $('#cTel').value.trim(), correo: $('#cCorreo').value.trim(), rut: $('#cRut').value.trim(), region: $('#cRegion').value, comuna: $('#cComuna').value.trim(), direccion: $('#cDir').value.trim(), notas: $('#cNotas').value.trim() };
+  const falta = !cliente.nombre ? '#cNombre' : !cliente.telefono ? '#cTel' : entrega === 'envio' && !cliente.region ? '#cRegion' : entrega === 'envio' && !cliente.comuna ? '#cComuna' : entrega === 'envio' && !cliente.direccion ? '#cDir' : '';
+  if (falta) { aviso.textContent = 'Completa los datos marcados para continuar.'; $(falta).focus(); return; }
+  if (cliente.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cliente.correo)) { aviso.textContent = 'Revisa tu correo.'; $('#cCorreo').focus(); return; }
+  datosCliente = Object.assign({}, cliente, { notas: '', entrega }); guardarLocal('luna-cliente', datosCliente);
+  aviso.textContent = ''; btn.disabled = true; btn.textContent = 'Confirmando…';
+  try {
+    const r = await api('/api/pedidos', { method: 'POST', body: JSON.stringify({ items: carrito, cliente, entrega }) });
+    const pedidos = leerLocal('luna-pedidos', []); pedidos.unshift({ numero: r.numero, clave: r.clave }); guardarLocal('luna-pedidos', pedidos.slice(0, 10));
+    carrito = []; guardarLocal('luna-carrito', carrito); pintarCuenta();
+    T = await api('/api/tienda').catch(() => T);
+    location.hash = `#/pedido/${r.numero}/${r.clave}`;
+  } catch (err) {
+    aviso.textContent = err.message; btn.disabled = false; btn.textContent = 'Confirmar pedido';
+    if (err.status === 409) { T = await api('/api/tienda').catch(() => T); carrito = carrito.map(l => ({ id: l.id, cant: Math.min(l.cant, producto(l.id)?.stock || 0) })).filter(l => l.cant > 0 && producto(l.id)?.precio != null); guardarLocal('luna-carrito', carrito); pintarCuenta(); }
+  }
+}
+
+const ESTADOS = { pendiente: 'Esperando tu transferencia', pagado: 'Pago recibido', enviado: 'Enviado', entregado: 'Entregado', cancelado: 'Cancelado' };
+async function vistaPedido(n, k) {
+  $('#app').innerHTML = `<div class="vista envoltura"><p class="cargando">Cargando tu pedido…</p></div>`;
+  let p;
+  try { p = await api(`/api/pedidos/${n}?k=${k}`); } catch (e) { $('#app').innerHTML = `<div class="vista envoltura">${volverA('#inicio', 'Volver a la tienda')}<p>${esc(e.message)}</p></div>`; return; }
+  const b = p.banco || {}, hayBanco = b.numero && b.banco;
+  const filas = [['Titular', b.titular], ['RUT', b.rut], ['Banco', b.banco], ['Tipo de cuenta', b.tipoCuenta], ['Número de cuenta', b.numero], ['Correo', b.correo], ['Monto', pesos(p.total)], ['Asunto', `Pedido ${p.numero}`]].filter(x => x[1]);
+  const todo = filas.map(([a, v]) => `${a}: ${v}`).join('\n');
+  const msg = `Hola, hice el pedido N° ${p.numero} por ${pesos(p.total)} en LunaPhone. Te envío el comprobante de transferencia.`;
+  $('#app').innerHTML = `<div class="vista"><div class="envoltura pedido">${volverA('#inicio', 'Volver a la tienda')}
+    <span class="estado ${p.estado}">${ESTADOS[p.estado] || p.estado}</span>
+    <h1>Pedido N° ${esc(p.numero)}</h1>
+    ${p.estado === 'pendiente' ? `
+      <div class="bloque"><p style="margin:0;color:var(--suave)">Transfiere</p><p class="monto">${pesos(p.total)}</p>
+      ${hayBanco ? `<dl class="datos-banco">${filas.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd><button class="copiar" data-copiar="${esc(String(v).replace(/^\$/, '').replace(/\./g, a === 'Monto' ? '' : '.'))}">Copiar</button></div>`).join('')}</dl>
+        <button class="btn btn-linea" style="margin-top:1rem" data-copiar="${esc(todo)}">Copiar todos los datos</button>`
+      : `<p style="color:var(--suave);margin:0">Te enviamos los datos de la cuenta por WhatsApp. Si prefieres, escríbenos tú con el número de pedido.</p>`}
+      </div>
+      <div class="bloque"><h2>Después de transferir</h2><p style="color:var(--suave);margin:0 0 1rem">Envíanos el comprobante para confirmar tu pago y preparar el envío.${p.horasReserva ? ` Guardamos tus productos por ${p.horasReserva} horas.` : ''}</p>
+        <a class="btn btn-rosa" href="${whatsUrl(msg)}" target="_blank" rel="noopener">${T && T.ajustes.whatsapp ? 'Enviar comprobante por WhatsApp' : 'Enviar comprobante por Instagram'}</a></div>`
+    : p.estado === 'cancelado' ? `<div class="bloque"><p style="margin:0">Este pedido se canceló. Si ya transferiste, escríbenos y lo resolvemos.</p><a class="btn btn-linea" style="margin-top:1rem" href="${whatsUrl('Hola, tengo una consulta sobre el pedido N° ' + p.numero)}" target="_blank" rel="noopener">${contactoTexto()}</a></div>`
+    : `<div class="bloque"><p style="margin:0">${p.estado === 'pagado' ? 'Recibimos tu pago. Estamos preparando tu pedido.' : p.estado === 'enviado' ? 'Tu pedido va en camino.' : 'Tu pedido fue entregado. ¡Que lo disfrutes!'}</p>${p.seguimiento ? `<p style="margin:.8rem 0 0">Seguimiento: <b>${esc(p.seguimiento)}</b></p>` : ''}</div>`}
+    <div class="bloque"><h2>Tu pedido</h2><div style="display:grid;gap:.6rem">${p.items.map(l => `<div class="linea"><img class="${esReal(l.foto) ? 'real' : ''}" src="${esc(src(l.foto))}" alt=""><div><b>${esc(l.nombre)}</b><small>${pesos(l.precio)} × ${l.cant}</small></div><b>${pesos(l.precio * l.cant)}</b></div>`).join('')}</div>
+      <div class="totales"><div><span>Productos</span><span>${pesos(p.subtotal)}</span></div><div><span>${p.entrega === 'retiro' ? 'Retiro' : 'Envío'}</span><span>${p.envio ? pesos(p.envio) : 'Gratis'}</span></div><div class="total"><span>Total</span><span>${pesos(p.total)}</span></div></div>
+      ${p.retiroTexto ? `<p style="color:var(--suave);margin:1rem 0 0">${esc(p.retiroTexto)}</p>` : ''}</div>
+    <p style="color:var(--suave)">Guarda esta página para ver el estado de tu pedido.</p>
+  </div></div>`;
+}
+
+/* ---------- vende tu iPhone ---------- */
+let fotosVende = [];
+let formVendeGuardado = null;
+const listos = new WeakSet();
+function guardarFormVende() { const f = $('#formVende'); if (f) formVendeGuardado = Object.fromEntries(new FormData(f)); }
+function comprimir(file) {
+  return new Promise((ok, mal) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height)); const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', .82)); };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('No pudimos leer esa foto. Prueba con otra.')); };
+    img.src = url;
+  });
+}
+function pintarFotosVende() {
+  const cont = $('#vFotos'); if (!cont) return;
+  cont.querySelectorAll('figure').forEach(f => f.remove());
+  fotosVende.forEach((d, i) => cont.insertAdjacentHTML('afterbegin', `<figure><img src="${d}" alt="Foto ${i + 1}"><button type="button" data-quitar-foto="${i}" aria-label="Quitar foto ${i + 1}">×</button></figure>`));
+  cont.querySelector('.subir').style.display = fotosVende.length >= 4 ? 'none' : '';
+}
+function prepararVende() {
+  const f = $('#formVende'); if (!f || f.tagName !== 'FORM' || listos.has(f)) return; listos.add(f);
+  const sel = $('#vModelo');
+  sel.addEventListener('change', () => {
+    const m = T && T.ajustes.modelos.find(x => x.nombre === sel.value), campo = $('#vCapCampo');
+    if (m && !m.capacidades.length) campo.innerHTML = `<label for="vCapacidad">Capacidad</label><input type="text" id="vCapacidad" name="capacidad" placeholder="Por ejemplo: 256 GB">`;
+    else campo.innerHTML = `<label for="vCapacidad">Capacidad</label><select id="vCapacidad" name="capacidad">${m ? '<option value="">Elige</option>' + m.capacidades.map(c => `<option>${esc(c)}</option>`).join('') : '<option value="">Primero elige el modelo</option>'}</select>`;
+  });
+  $('#vFotoInput').addEventListener('change', async ev => {
+    for (const file of [...ev.target.files].slice(0, 4 - fotosVende.length)) { try { fotosVende.push(await comprimir(file)); } catch (e) { $('#vAviso').textContent = e.message; } }
+    ev.target.value = ''; pintarFotosVende();
+  });
+  $('#vFotos').addEventListener('click', ev => { const b = ev.target.closest('[data-quitar-foto]'); if (b) { fotosVende.splice(+b.dataset.quitarFoto, 1); pintarFotosVende(); } });
+  f.addEventListener('submit', enviarVende);
+  if (formVendeGuardado) {
+    sel.value = formVendeGuardado.modelo || ''; sel.dispatchEvent(new Event('change'));
+    for (const [k, v] of Object.entries(formVendeGuardado)) { const el = f.elements[k]; if (!el) continue; if (el instanceof RadioNodeList) { const r = [...el].find(x => x.value === v); if (r) r.checked = true; } else el.value = v; }
+    formVendeGuardado = null; pintarFotosVende();
+  }
+}
+async function enviarVende(e) {
+  e.preventDefault();
+  const f = e.target, aviso = $('#vAviso'), btn = $('#vEnviar'), d = Object.fromEntries(new FormData(f));
+  const falta = !d.modelo ? '#vModelo' : !d.nombre.trim() ? '#vNombre' : !d.telefono.trim() ? '#vTel' : '';
+  if (falta) { aviso.textContent = !d.modelo ? 'Elige el modelo de tu iPhone.' : 'Escribe tu nombre y tu WhatsApp para enviarte la oferta.'; $(falta).focus(); return; }
+  if (d.bateria !== '' && (+d.bateria < 0 || +d.bateria > 100)) { aviso.textContent = 'La batería va de 0 a 100%.'; $('#vBateria').focus(); return; }
+  aviso.textContent = ''; btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    await api('/api/cotizaciones', { method: 'POST', body: JSON.stringify(Object.assign(d, { fotos: fotosVende })) });
+    const resumen = `Hola, envié una cotización en la web para vender mi ${d.modelo}${d.capacidad ? ' de ' + d.capacidad : ''}${d.bateria ? ', batería ' + d.bateria + '%' : ''}. Mi nombre es ${d.nombre.trim()}.`;
+    fotosVende = [];
+    f.outerHTML = `<div class="formulario listo" id="formVende"><img src="img/logo.svg" alt="" width="64"><h3>Recibimos tu cotización</h3><p>Revisamos los datos de tu ${esc(d.modelo)} y te escribimos al ${esc(d.telefono)} con una oferta.</p><a class="btn btn-luna" href="${whatsUrl(resumen)}" target="_blank" rel="noopener">${T && T.ajustes.whatsapp ? 'Escribir ahora por WhatsApp' : 'Escribir por Instagram'}</a></div>`;
+  } catch (err) { aviso.textContent = err.message; btn.disabled = false; btn.textContent = 'Enviar cotización'; }
+}
+
+prepararVende();
+cargar();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && T && !location.hash.startsWith('#/pago')) api('/api/tienda').then(d => { const cambio = d.version !== T.version; T = d; if (cambio && !location.hash.startsWith('#/')) pintarCatalogo(); }).catch(() => {}); });
+</script>
+</body>
+</html>
