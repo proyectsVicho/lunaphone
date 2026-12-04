@@ -453,6 +453,9 @@ async function activarAvisos() {
   } catch (err) { toast(err.message, true); }
 }
 
+// Logo navideño del 1 de diciembre al 6 de enero
+const NAVIDAD = (() => { const h = new Date(), m = h.getMonth(); return m === 11 || (m === 0 && h.getDate() <= 6); })();
+if (NAVIDAD) { new MutationObserver(() => document.querySelectorAll('img[src="img/logo.svg"]').forEach(i => i.src = 'img/logo-navidad.svg')).observe(document.body, { childList: true, subtree: true }); const ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = 'img/logo-navidad.svg'; }
 if (TOKEN) cargar(); else pintarIngreso();
 </script>
 </body>
