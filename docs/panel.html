@@ -280,7 +280,7 @@ function vProductos() {
     h += `<h2 class="grupo-titulo">${CAT[cat]}</h2><div class="lista">${g.map(p => {
       const f = (p.fotos || [])[0], d = p.detalles || {};
       const sub = [p.precio == null ? 'Sin precio (no se puede comprar)' : pesos(p.precio), d.capacidad, d.bateria !== '' && d.bateria != null ? 'batería ' + d.bateria + '%' : '', p.visible ? '' : 'Oculto en la tienda'].filter(Boolean).join(' · ');
-      return `<article class="item prod ${p.visible ? '' : 'oculto-tienda'}"><img class="${f && f.startsWith('fotos/') ? 'real' : ''}" src="${esc(src(f))}" alt=""><div><h3>${esc(p.nombre)}</h3><span class="meta">${esc(sub)}</span></div>
+      return `<article class="item prod ${p.visible ? '' : 'oculto-tienda'}"><img class="${f && /^(fotos\/|data:)/.test(f) ? 'real' : ''}" src="${esc(src(f))}" alt=""><div><h3>${esc(p.nombre)}</h3><span class="meta">${esc(sub)}</span></div>
         <div class="prod-der"><div class="stockbox" aria-label="Stock de ${esc(p.nombre)}"><button data-stock="${p.id}:-1" aria-label="Restar 1">−</button><b>${p.stock}</b><button data-stock="${p.id}:1" aria-label="Sumar 1">+</button></div>
         <div class="acciones"><button class="btn btn-chico" data-editar="${p.id}">Editar</button></div></div></article>`;
     }).join('')}</div>`;

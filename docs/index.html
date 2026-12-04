@@ -405,7 +405,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const pesos = n => '$' + Math.round(n).toLocaleString('es-CL');
 const src = f => f && f.startsWith('fotos/') ? SERV + '/' + f : (f || 'img/iphone.svg');
-const esReal = f => !!f && f.startsWith('fotos/');
+const esReal = f => !!f && /^(fotos\/|data:)/.test(f);
 const guardarLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const leerLocal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 
